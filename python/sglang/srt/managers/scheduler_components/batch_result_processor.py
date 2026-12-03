@@ -47,6 +47,7 @@ from sglang.srt.sampling.sampling_params import (
     get_request_reasoning_end_token_ids,
 )
 from sglang.srt.speculative.base_spec_worker import BaseSpecWorker
+from sglang.srt.speculative.checkpoint_trace import get_checkpoint_tracer
 from sglang.srt.state_capturer.indexer_topk import get_global_indexer_capturer
 from sglang.srt.state_capturer.routed_experts import get_global_experts_capturer
 
@@ -1012,6 +1013,14 @@ class SchedulerBatchResultProcessor:
         # grammar (the queued batch.copy() does not carry has_grammar) and consumes
         # result.grammar_retained_tokens below instead of re-advancing.
         self.advance_grammar_fsm(result, batch)
+
+        tracer = get_checkpoint_tracer()
+        if tracer is not None:
+            tracer.record(
+                reqs=batch.reqs,
+                accept_lens=accept_lens,
+                still_in_batch_rows=still_in_batch_rows,
+            )
 
         predict_tokens = []
         for i, req in enumerate(batch.reqs):

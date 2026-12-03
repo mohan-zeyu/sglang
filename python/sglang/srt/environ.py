@@ -1987,6 +1987,9 @@ class Envs:
     # Saves the per-step draft forward, but the draft KV goes stale: an upshift
     # back to steps>0 starts from a cold draft state (low accept until it recovers).
     SGLANG_SPEC_SKIP_ZERO_STEP_DRAFT_EXTEND = EnvBool(False)
+    # Measurement only: append one JSON line per spec-v2 verify step to
+    # "<path>.<pid>.jsonl", keyed by each request's recurrent-checkpoint prefix.
+    SGLANG_SPEC_CHECKPOINT_TRACE_PATH = EnvStr(None)
     # Which speculative decisions rank 0 broadcasts to its TP group. Comma
     # separated presets ("all", "rng", "init", "off"), or SpecTpSyncSite slugs
     # and numbers, each negatable with a leading "-": "all,-dspark-plan,-dspark-draft".
